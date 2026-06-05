@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muse | Handcrafted Beaded Jewelry & Accessories | Your Muse Corner</title>
+    <meta name="description" content="Muse by Your Muse Corner - Handcrafted beaded jewelry, pearl accessories, charm bracelets & phone chains. Colorful, creative pieces that make life feel special. Shop original designs now.">
+    <meta name="keywords" content="handmade jewelry, beaded bracelets, pearl accessories, charm jewelry, phone chains, custom jewelry, artisan jewelry, colorful beads, seashell jewelry, starfish charms, small business jewelry, indie jewelry brand, Your Muse Corner">
+    <meta name="author" content="Your Muse Corner">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourmusecorner.com">
+    <meta property="og:title" content="Muse | Handcrafted Beaded Jewelry & Accessories">
+    <meta property="og:description" content="Colorful, creative handcrafted jewelry that makes life feel special. Shop original beaded designs, pearl accessories & charm collections.">
+    <meta property="og:image" content="https://yourmusecorner.com/og-image.jpg">
+    <meta property="instagram:account" content="@yourmusecorner">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Muse | Handcrafted Beaded Jewelry">
+    <meta name="twitter:description" content="Colorful, creative handcrafted jewelry that makes life feel special.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://yourmusecorner.com">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Outfit', 'sans-serif'],
+                        'accent': ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        'muse-cream': '#FDF8F3',
+                        'muse-blush': '#F5E6E0',
+                        'muse-rose': '#E8A4A4',
+                        'muse-coral': '#F4A261',
+                        'muse-gold': '#D4A574',
+                        'muse-sage': '#A8C5A8',
+                        'muse-sky': '#A8D5E5',
+                        'muse-lavender': '#C5B8D4',
+                        'muse-charcoal': '#2D2D2D',
+                        'muse-pearl': '#F8F6F0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --muse-gradient-1: #E8A4A4;
+            --muse-gradient-2: #F4A261;
+            --muse-gradient-3: #A8D5E5;
+            --muse-gradient-4: #C5B8D4;
+            --muse-gradient-5: #A8C5A8;
+        }
+        
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        
+        /* Animated MUSE Text */
+        .muse-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(4rem, 15vw, 12rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            background: linear-gradient(
+                90deg,
+                #E8A4A4,
+                #F4A261,
+                #A8D5E5,
+                #C5B8D4,
+                #A8C5A8,
+                #E8A4A4
+            );
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite;
+            position: relative;
+        }
+        
+        .muse-text::after {
+            content: 'MUSE';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #E8A4A4,
+                #F4A261,
+                #A8D5E5,
+                #C5B8D4,
+                #A8C5A8,
+                #E8A4A4
+            );
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite reverse;
+            opacity: 0.3;
+            filter: blur(20px);
+            transform: translateY(10px);
+            z-index: -1;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating beads animation */
+        .floating-bead {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(15px) rotate(240deg); }
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        /* Product card hover */
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-image {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #FDF8F3;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #E8A4A4, #C5B8D4);
+            border-radius: 4px;
+        }
+        
+        /* Magnetic button */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Text reveal */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        /* Grain texture overlay */
+        .grain::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+        
+        /* Cursor glow */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232,164,164,0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+        
+        /* Marquee */
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Star sparkle */
+        .sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        
+        /* Section transitions */
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+        
+        /* Bead string decoration */
+        .bead-string {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #E8A4A4, #A8D5E5, transparent);
+        }
+        
+        /* Loading screen */
+        .loader-bead {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 4px;
+            animation: loaderBounce 1.4s ease-in-out infinite both;
+        }
+        
+        @keyframes loaderBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* Instagram embed style */
+        .insta-embed {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .insta-embed::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(232,164,164,0.1), rgba(197,184,212,0.1));
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-muse-cream font-body text-muse-charcoal grain overflow-x-hidden">
+    
+    <!-- Cursor Glow -->
+    <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+    
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 bg-muse-cream z-[10000] flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="mb-8">
+            <span class="loader-bead bg-muse-rose" style="animation-delay: -0.32s"></span>
+            <span class="loader-bead bg-muse-coral" style="animation-delay: -0.16s"></span>
+            <span class="loader-bead bg-muse-sky" style="animation-delay: 0s"></span>
+            <span class="loader-bead bg-muse-lavender" style="animation-delay: 0.16s"></span>
+            <span class="loader-bead bg-muse-sage" style="animation-delay: 0.32s"></span>
+        </div>
+        <p class="font-accent text-2xl italic text-muse-charcoal/60">Loading your muse...</p>
+    </div>
+    
+    <!-- Floating Background Beads -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="floating-bead w-4 h-4 bg-muse-rose/30 top-[10%] left-[5%]" style="animation-delay: 0s; animation-duration: 10s;"></div>
+        <div class="floating-bead w-6 h-6 bg-muse-coral/20 top-[20%] right-[10%]" style="animation-delay: 1s; animation-duration: 12s;"></div>
+        <div class="floating-bead w-3 h-3 bg-muse-sky/30 top-[40%] left-[15%]" style="animation-delay: 2s; animation-duration: 8s;"></div>
+        <div class="floating-bead w-5 h-5 bg-muse-lavender/25 top-[60%] right-[20%]" style="animation-delay: 0.5s; animation-duration: 11s;"></div>
+        <div class="floating-bead w-4 h-4 bg-muse-sage/30 top-[80%] left-[25%]" style="animation-delay: 1.5s; animation-duration: 9s;"></div>
+        <div class="floating-bead w-3 h-3 bg-muse-rose/20 top-[15%] right-[30%]" style="animation-delay: 2.5s; animation-duration: 13s;"></div>
+        <div class="floating-bead w-6 h-6 bg-muse-coral/15 top-[70%] right-[5%]" style="animation-delay: 0.8s; animation-duration: 10s;"></div>
+        <div class="floating-bead w-4 h-4 bg-muse-sky/20 top-[50%] left-[8%]" style="animation-delay: 1.2s; animation-duration: 11s;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="font-display text-2xl font-bold tracking-tight text-muse-charcoal hover:opacity-70 transition-opacity">
+                    muse<span class="text-muse-rose">.</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#collections" class="font-body text-sm font-medium text-muse-charcoal/70 hover:text-muse-charcoal transition-colors relative group">
+                        Collections
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-muse-rose transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="font-body text-sm font-medium text-muse-charcoal/70 hover:text-muse-charcoal transition-colors relative group">
+                        Our Story
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-muse-coral transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#process" class="font-body text-sm font-medium text-muse-charcoal/70 hover:text-muse-charcoal transition-colors relative group">
+                        Process
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-muse-sky transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="font-body text-sm font-medium text-muse-charcoal/70 hover:text-muse-charcoal transition-colors relative group">
+                        Connect
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-muse-lavender transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/yourmusecorner?igsh=MTlydzF1YjZxc2lvag%3D%3D" target="_blank" rel="noopener noreferrer" 
+                       class="magnetic-btn flex items-center gap-2 px-5 py-2.5 bg-muse-charcoal text-muse-cream rounded-full text-sm font-medium hover:bg-muse-rose transition-colors duration-300">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Follow</span>
+                    </a>
+                    <button class="md:hidden p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-muse-cream/95 backdrop-blur-lg border-t border-muse-charcoal/5">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#collections" class="text-lg font-medium">Collections</a>
+                <a href="#about" class="text-lg font-medium">Our Story</a>
+                <a href="#process" class="text-lg font-medium">Process</a>
+                <a href="#contact" class="text-lg font-medium">Connect</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-muse-rose/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-muse-sky/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-muse-lavender/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="mb-6 flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-muse-rose sparkle"></span>
+                <span class="font-accent text-lg italic text-muse-charcoal/60">Handcrafted with love</span>
+                <span class="w-2 h-2 rounded-full bg-muse-sky sparkle" style="animation-delay: 0.5s"></span>
+            </div>
+            
+            <h1 class="muse-text mb-8" id="museTitle">MUSE</h1>
+            
+            <p class="font-accent text-2xl md:text-3xl italic text-muse-charcoal/70 mb-4 max-w-2xl mx-auto leading-relaxed">
+                Born from a love for color, creativity, and collecting little things that make life feel special.
+            </p>
+            
+            <p class="font-body text-muse-charcoal/50 mb-12 max-w-xl mx-auto">
+                Each piece is thoughtfully designed and handcrafted, bringing together pearls, beads, and charms into wearable art that tells your story.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#collections" class="magnetic-btn group px-8 py-4 bg-muse-charcoal text-muse-cream rounded-full font-medium text-sm tracking-wide hover:bg-muse-rose transition-all duration-500 flex items-center gap-3">
+                    Explore Collections
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                </a>
+                <a href="https://www.instagram.com/yourmusecorner?igsh=MTlydzF1YjZxc2lvag%3D%3D" target="_blank" rel="noopener noreferrer"
+                   class="magnetic-btn px-8 py-4 border-2 border-muse-charcoal/20 text-muse-charcoal rounded-full font-medium text-sm tracking-wide hover:border-muse-rose hover:text-muse-rose transition-all duration-500 flex items-center gap-3">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    @yourmusecorner
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+            <div class="w-px h-12 bg-muse-charcoal/30 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-muse-charcoal animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Marquee Section -->
+    <section class="py-8 bg-muse-charcoal overflow-hidden">
+        <div class="marquee-track whitespace-nowrap">
+            <span class="inline-flex items-center gap-8 px-8">
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Handmade with Love</span>
+                <span class="w-3 h-3 rounded-full bg-muse-rose"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Pearl Perfection</span>
+                <span class="w-3 h-3 rounded-full bg-muse-coral"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Colorful Beads</span>
+                <span class="w-3 h-3 rounded-full bg-muse-sky"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Charm Stories</span>
+                <span class="w-3 h-3 rounded-full bg-muse-lavender"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Seashell Dreams</span>
+                <span class="w-3 h-3 rounded-full bg-muse-sage"></span>
+            </span>
+            <span class="inline-flex items-center gap-8 px-8">
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Handmade with Love</span>
+                <span class="w-3 h-3 rounded-full bg-muse-rose"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Pearl Perfection</span>
+                <span class="w-3 h-3 rounded-full bg-muse-coral"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Colorful Beads</span>
+                <span class="w-3 h-3 rounded-full bg-muse-sky"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Charm Stories</span>
+                <span class="w-3 h-3 rounded-full bg-muse-lavender"></span>
+                <span class="text-muse-cream/80 font-display text-2xl md:text-4xl">Seashell Dreams</span>
+                <span class="w-3 h-3 rounded-full bg-muse-sage"></span>
+            </span>
+        </div>
+    </section>
+    
+    <!-- Featured Collections -->
+    <section id="collections" class="py-24 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="section-reveal text-center mb-20">
+                <span class="font-accent text-lg italic text-muse-rose mb-2 block">Curated with Care</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-muse-charcoal mb-6">Our Collections</h2>
+                <p class="font-body text-muse-charcoal/60 max-w-xl mx-auto">
+                    Each collection tells a unique story through color, texture, and carefully selected materials.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Pearl Collection -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-pearl relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=750&fit=crop" 
+                             alt="Pearl jewelry collection - handcrafted pearl bracelets and accessories by Muse" 
+                             class="product-image w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-medium text-muse-charcoal">Bestseller</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-sky"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">Original</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Pearl Series</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">Elegant pearl strands meeting colorful beads. Timeless beauty with a playful twist.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">From $28</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-rose transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charm Collection -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl" style="transition-delay: 0.1s">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-blush relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=750&fit=crop" 
+                             alt="Charm bracelet collection - starfish and seashell charms by Muse jewelry" 
+                             class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-coral"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">New</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Charm Stories</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">Starfish, seashells, and meaningful charms woven into wearable narratives.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">From $22</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-coral transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Color Pop Collection -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl" style="transition-delay: 0.2s">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-sage/20 relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&h=750&fit=crop" 
+                             alt="Colorful beaded bracelets - vibrant summer colors by Muse" 
+                             class="product-image w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-muse-coral/90 backdrop-blur-sm rounded-full text-xs font-medium text-white">Summer Vibes</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-sage"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">Limited</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Summer Colors</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">Vibrant beads in sunset hues. Bold, bright, and unapologetically fun.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">From $18</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-sage transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phone Chains -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-lavender/20 relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=600&h=750&fit=crop" 
+                             alt="Decorative phone chains and straps - beaded phone accessories by Muse" 
+                             class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-lavender"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">Trending</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Phone Chains</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">The first Muse chain ever. Transform your phone into a statement piece.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">From $32</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-lavender transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Custom Orders -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl" style="transition-delay: 0.1s">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-rose/10 relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1515562142117-21b221620144?w=600&h=750&fit=crop" 
+                             alt="Custom handmade jewelry orders - personalized beaded designs by Muse" 
+                             class="product-image w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 z-20">
+                            <span class="px-3 py-1 bg-muse-rose/90 backdrop-blur-sm rounded-full text-xs font-medium text-white">Made for You</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-rose"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">Custom</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Bespoke Pieces</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">Your vision, our craft. Custom colors, charms, and stories woven together.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">Custom Quote</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-rose transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gift Sets -->
+                <div class="section-reveal product-card group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl" style="transition-delay: 0.2s">
+                    <div class="aspect-[4/5] overflow-hidden bg-muse-gold/10 relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-muse-charcoal/10 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&h=750&fit=crop" 
+                             alt="Gift sets and jewelry bundles - perfect presents from Muse" 
+                             class="product-image w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-muse-gold"></span>
+                            <span class="text-xs font-medium text-muse-charcoal/50 uppercase tracking-wider">Bundles</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-semibold mb-2">Gift Sets</h3>
+                        <p class="font-body text-sm text-muse-charcoal/60 mb-4">Curated bundles for someone special. Beautifully packaged and ready to gift.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-lg font-semibold">From $45</span>
+                            <button class="w-10 h-10 rounded-full bg-muse-charcoal text-white flex items-center justify-center hover:bg-muse-gold transition-colors">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About / Story Section -->
+    <section id="about" class="py-24 md:py-32 bg-muse-pearl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-muse-blush/30 -skew-x-12 translate-x-1/4"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="section-reveal">
+                    <span class="font-accent text-lg italic text-muse-coral mb-2 block">Our Story</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-muse-charcoal mb-8 leading-tight">
+                        Little Things,<br>
+                        <span class="text-muse-rose">Big Magic</span>
+                    </h2>
+                    <div class="space-y-6 font-body text-muse-charcoal/70 leading-relaxed">
+                        <p>
+                            Muse was born from a love for color, creativity, and collecting little things that make life feel special. What started as a passion project quickly grew into a community of people who believe that the details matter.
+                        </p>
+                        <p>
+                            Every piece is handcrafted with intention — from selecting the perfect beads to testing color combinations that spark joy. We spend hours sourcing materials, learning new techniques, and perfecting each design.
+                        </p>
+                        <p>
+                            Our first Muse chain took hours to create. It was a labor of love, a learning curve, and the beginning of something beautiful. Today, each piece carries that same dedication and heart.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10 flex items-center gap-6">
+                        <div class="text-center">
+                            <span class="font-display text-3xl font-bold text-muse-charcoal">100+</span>
+                            <p class="text-xs text-muse-charcoal/50 mt-1">Unique Designs</p>
+                        </div>
+                        <div class="w-px h-12 bg-muse-charcoal/10"></div>
+                        <div class="text-center">
+                            <span class="font-display text-3xl font-bold text-muse-charcoal">500+</span>
+                            <p class="text-xs text-muse-charcoal/50 mt-1">Happy Customers</p>
+                        </div>
+                        <div class="w-px h-12 bg-muse-charcoal/10"></div>
+                        <div class="text-center">
+                            <span class="font-display text-3xl font-bold text-muse-charcoal">50+</span>
+                            <p class="text-xs text-muse-charcoal/50 mt-1">Color Variants</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-reveal relative">
+                    <div class="relative">
+                        <div class="absolute -top-6 -left-6 w-full h-full border-2 border-muse-rose/30 rounded-3xl"></div>
+                        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=700&fit=crop" 
+                             alt="Handcrafted jewelry making process - bead selection and design by Muse" 
+                             class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]">
+                        
+                        <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-muse-rose/20 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-5 h-5 text-muse-rose"></i>
+                                </div>
+                                <div>
+                                    <p class="font-display font-semibold text-sm">Made with Love</p>
+                                    <p class="text-xs text-muse-charcoal/50">Every single piece</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section id="process" class="py-24 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="section-reveal text-center mb-20">
+                <span class="font-accent text-lg italic text-muse-sky mb-2 block">Behind the Scenes</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-muse-charcoal mb-6">How We Create</h2>
+                <p class="font-body text-muse-charcoal/60 max-w-xl mx-auto">
+                    From bead shopping to the final polish — every step is a labor of love.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="section-reveal text-center group">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-muse-rose/10 flex items-center justify-center group-hover:bg-muse-rose/20 transition-colors">
+                        <i data-lucide="search" class="w-8 h-8 text-muse-rose"></i>
+                    </div>
+                    <span class="font-display text-5xl font-bold text-muse-charcoal/10 absolute -mt-16 ml-8">01</span>
+                    <h3 class="font-display text-xl font-semibold mb-3">Source</h3>
+                    <p class="font-body text-sm text-muse-charcoal/60">Hunting for the perfect beads, pearls, and charms from curated suppliers.</p>
+                </div>
+                
+                <div class="section-reveal text-center group" style="transition-delay: 0.1s">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-muse-coral/10 flex items-center justify-center group-hover:bg-muse-coral/20 transition-colors">
+                        <i data-lucide="palette" class="w-8 h-8 text-muse-coral"></i>
+                    </div>
+                    <span class="font-display text-5xl font-bold text-muse-charcoal/10 absolute -mt-16 ml-8">02</span>
+                    <h3 class="font-display text-xl font-semibold mb-3">Test Colors</h3>
+                    <p class="font-body text-sm text-muse-charcoal/60">Experimenting with combinations until the palette feels just right.</p>
+                </div>
+                
+                <div class="section-reveal text-center group" style="transition-delay: 0.2s">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-muse-sky/10 flex items-center justify-center group-hover:bg-muse-sky/20 transition-colors">
+                        <i data-lucide="hammer" class="w-8 h-8 text-muse-sky"></i>
+                    </div>
+                    <span class="font-display text-5xl font-bold text-muse-charcoal/10 absolute -mt-16 ml-8">03</span>
+                    <h3 class="font-display text-xl font-semibold mb-3">Craft</h3>
+                    <p class="font-body text-sm text-muse-charcoal/60">Hours of careful handiwork, learning tools, and perfecting techniques.</p>
+                </div>
+                
+                <div class="section-reveal text-center group" style="transition-delay: 0.3s">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-muse-lavender/10 flex items-center justify-center group-hover:bg-muse-lavender/20 transition-colors">
+                        <i data-lucide="package" class="w-8 h-8 text-muse-lavender"></i>
+                    </div>
+                    <span class="font-display text-5xl font-bold text-muse-charcoal/10 absolute -mt-16 ml-8">04</span>
+                    <h3 class="font-display text-xl font-semibold mb-3">Package</h3>
+                    <p class="font-body text-sm text-muse-charcoal/60">Beautifully wrapped and sent with love to become part of your story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Instagram Feed Section -->
+    <section class="py-24 md:py-32 bg-muse-charcoal text-muse-cream relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="section-reveal text-center mb-16">
+                <span class="font-accent text-lg italic text-muse-rose mb-2 block">Follow the Journey</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">@yourmusecorner</h2>
+                <p class="font-body text-muse-cream/60 max-w-xl mx-auto">
+                    Daily doses of color, behind-the-scenes moments, and new drops. Join our community of muse lovers.
+                </p>
+            </div>
+            
+            <!-- Instagram Grid Mockup -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - pearl bracelet collection" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.05s">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - colorful charm bracelet" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - summer bead collection" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.15s">
+                    <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - phone chain accessory" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1515562142117-21b221620144?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - custom jewelry design" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.25s">
+                    <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - gift set packaging" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="section-reveal insta-embed aspect-square bg-muse-charcoal/50" style="transition-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - behind the scenes crafting" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                ="transition-delay: 0.35s">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop" 
+                         alt="Muse Instagram post - new collection drop" 
+                         class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="https://www.instagram.com/yourmusecorner?igsh=MTlydzF1YjZxc2lvag%3D%3D" target="_blank" rel="noopener noreferrer"
+                   class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 bg-muse-rose text-white rounded-full font-medium hover:bg-muse-coral transition-colors duration-300">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                    Follow @yourmusecorner
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 md:py-32 bg-muse-blush/30 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="section-reveal text-center mb-16">
+                <span class="font-accent text-lg italic text-muse-gold mb-2 block">Love Notes</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-muse-charcoal mb-6">What Our Muses Say</h2>
+                <p class="font-body text-muse-charcoal/60 max-w-xl mx-auto">
+                    Real stories from real customers who found their perfect piece.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="section-reveal bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                    </div>
+                    <p class="font-body text-muse-charcoal/70 mb-6 italic">"The pearl phone charm is absolutely stunning! I get compliments every time I use it. The quality is amazing and you can tell it's made with so much love."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-muse-rose/20 flex items-center justify-center">
+                            <span class="font-display font-semibold text-muse-rose">S</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-sm">Sarah M.</p>
+                            <p class="text-xs text-muse-charcoal/50">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-reveal bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-shadow" style="transition-delay: 0.1s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                    </div>
+                    <p class="font-body text-muse-charcoal/70 mb-6 italic">"I ordered a custom bracelet with my favorite colors and it's perfect. You can feel the love in every bead! Already planning my next purchase."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-muse-sky/20 flex items-center justify-center">
+                            <span class="font-display font-semibold text-muse-sky">A</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-sm">Aisha K.</p>
+                            <p class="text-xs text-muse-charcoal/50">Custom Order</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-reveal bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-shadow" style="transition-delay: 0.2s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-muse-gold fill-muse-gold"></i>
+                    </div>
+                    <p class="font-body text-muse-charcoal/70 mb-6 italic">"The summer colors collection is everything! So vibrant and unique. Perfect for beach days and summer outfits. Highly recommend!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-muse-sage/20 flex items-center justify-center">
+                            <span class="font-display font-semibold text-muse-sage">L</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-sm">Lily R.</p>
+                            <p class="text-xs text-muse-charcoal/50">Repeat Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 md:py-32 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-muse-rose/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-muse-sky/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="section-reveal text-center">
+                <span class="font-accent text-lg italic text-muse-rose mb-2 block">Let's Connect</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-muse-charcoal mb-6">Start Your Collection</h2>
+                <p class="font-body text-muse-charcoal/60 max-w-xl mx-auto mb-10">
+                    Have a custom idea in mind? Want to collaborate? Or just want to say hi? We'd love to hear from you!
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="https://www.instagram.com/yourmusecorner?igsh=MTlydzF1YjZxc2lvag%3D%3D" target="_blank" rel="noopener noreferrer"
+                       class="magnetic-btn px-8 py-4 bg-muse-charcoal text-muse-cream rounded-full font-medium hover:bg-muse-rose transition-colors duration-300 flex items-center gap-3">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                        DM on Instagram
+                    </a>
+                    <a href="mailto:hello@yourmusecorner.com" 
+                       class="magnetic-btn px-8 py-4 border-2 border-muse-charcoal/20 text-muse-charcoal rounded-full font-medium hover:border-muse-sky hover:text-muse-sky transition-all duration-300 flex items-center gap-3">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        Email Us
+                    </a>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm max-w-2xl mx-auto">
+                    <h3 class="font-display text-2xl font-semibold mb-2">Join the Muse List</h3>
+                    <p class="font-body text-sm text-muse-charcoal/60 mb-6">Be the first to know about new drops, exclusive colors, and behind-the-scenes content.</p>
+                    <form class="flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); alert('Thank you for subscribing! We\'ll be in touch soon.');">
+                        <input type="email" placeholder="your@email.com" required
+                               class="flex-1 px-6 py-3 rounded-full border border-muse-charcoal/10 focus:border-muse-rose focus:outline-none font-body text-sm bg-muse-cream">
+                        <button type="submit" class="px-8 py-3 bg-muse-charcoal text-white rounded-full font-medium text-sm hover:bg-muse-rose transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-muse-charcoal text-muse-cream py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <h3 class="font-display text-3xl font-bold mb-4">muse<span class="text-muse-rose">.</span></h3>
+                    <p class="font-body text-muse-cream/60 max-w-sm mb-6">
+                        Handcrafted beaded jewelry born from a love for color, creativity, and collecting little things that make life feel special.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/yourmusecorner?igsh=MTlydzF1YjZxc2lvag%3D%3D" target="_blank" rel="noopener noreferrer"
+                           class="w-10 h-10 rounded-full bg-muse-cream/10 flex items-center justify-center hover:bg-muse-rose transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-muse-cream/10 flex items-center justify-center hover:bg-muse-sky transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-muse-cream/10 flex items-center justify-center hover:bg-muse-lavender transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-3 font-body text-sm text-muse-cream/60">
+                        <li><a href="#collections" class="hover:text-muse-rose transition-colors">All Collections</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">Pearl Series</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">Charm Stories</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">Phone Chains</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">Gift Sets</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold mb-4">Company</h4>
+                    <ul class="space-y-3 font-body text-sm text-muse-cream/60">
+                        <li><a href="#about" class="hover:text-muse-rose transition-colors">Our Story</a></li>
+                        <li><a href="#process" class="hover:text-muse-rose transition-colors">How We Create</a></li>
+                        <li><a href="#contact" class="hover:text-muse-rose transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-muse-rose transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-muse-cream/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="font-body text-xs text-muse-cream/40">
+                    &copy; 2026 Muse by Your Muse Corner. All rights reserved. Handcrafted with love.
+                </p>
+                <div class="flex gap-6 font-body text-xs text-muse-cream/40">
+                    <a href="#" class="hover:text-muse-cream transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-muse-cream transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Initialize Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP ScrollTrigger integration with Lenis
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Trigger hero animations
+                    gsap.from('#museTitle', {
+                        y: 100,
+                        opacity: 0,
+                        duration: 1.5,
+                        ease: 'power4.out'
+                    });
+                }, 700);
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        lenis.on('scroll', ({ scroll }) => {
+            if (scroll > 100) {
+                navbar.classList.add('bg-muse-cream/90', 'backdrop-blur-lg', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-muse-cream/90', 'backdrop-blur-lg', 'shadow-sm');
+            }
+            lastScroll = scroll;
+        });
+
+        // Cursor glow effect (desktop only)
+        const cursorGlow = document.getElementById('cursorGlow');
+        if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // Magnetic button effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Scroll-triggered animations for section reveals
+        gsap.utils.toArray('.section-reveal').forEach(element => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    lenis.scrollTo(target, { offset: -80 });
+                }
+            });
+        });
+
+        // Parallax effect for floating beads
+        document.addEventListener('mousemove', (e) => {
+            const beads = document.querySelectorAll('.floating-bead');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+            beads.forEach((bead, index) => {
+                const speed = (index + 1) * 0.5;
+                bead.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Product card hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, { y: -12, scale: 1.02, duration: 0.5, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { y: 0, scale: 1, duration: 0.5, ease: 'power2.out' });
+            });
+        });
+
+        // Marquee speed adjustment based on scroll
+        let marqueeSpeed = 30;
+        lenis.on('scroll', ({ velocity }) => {
+            const tracks = document.querySelectorAll('.marquee-track');
+            tracks.forEach(track => {
+                const newDuration = Math.max(10, 30 - Math.abs(velocity) * 2);
+                track.style.animationDuration = `${newDuration}s`;
+            });
+        });
+
+        // Intersection Observer for lazy loading images
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src || img.src;
+                    img.classList.add('loaded');
+                    observer.unobserve(img);
+                }
+            });
+        }, { rootMargin: '50px' });
+
+        document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            imageObserver.observe(img);
+        });
+
+        // Testimonial card hover effect
+        document.querySelectorAll('.section-reveal.bg-white').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, { y: -8, duration: 0.3, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' });
+            });
+        });
+
+        // Mobile menu close on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Performance: Reduce motion for users who prefer it
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            lenis.destroy();
+            gsap.globalTimeline.clear();
+            document.querySelectorAll('.floating-bead, .marquee-track, .sparkle').forEach(el => {
+                el.style.animation = 'none';
+            });
+        }
+
+        // Console greeting
+        console.log('%c✨ Muse by Your Muse Corner ✨', 'color: #E8A4A4; font-size: 20px; font-weight: bold;');
+        console.log('%cHandcrafted with love. Visit us: https://www.instagram.com/yourmusecorner', 'color: #F4A261; font-size: 14px;');
+    </script>
+</body>
+</html>
